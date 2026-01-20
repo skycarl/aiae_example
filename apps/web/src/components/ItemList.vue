@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
-import { apiClient } from '../lib/api-client';
-import { logger } from '../lib/logger';
+import { ref, onMounted } from "vue";
+import { apiClient } from "../lib/api-client";
+import { logger } from "../lib/logger";
 
 interface Item {
   id: string;
@@ -16,8 +16,8 @@ const loading = ref(true);
 const error = ref<string | null>(null);
 
 // Form state
-const newItemName = ref('');
-const newItemDescription = ref('');
+const newItemName = ref("");
+const newItemDescription = ref("");
 const creating = ref(false);
 
 async function fetchItems() {
@@ -26,8 +26,8 @@ async function fetchItems() {
     error.value = null;
     items.value = await apiClient.getItems();
   } catch (err) {
-    error.value = 'Failed to load items';
-    logger.error('Failed to fetch items:', err);
+    error.value = "Failed to load items";
+    logger.error("Failed to fetch items:", err);
   } finally {
     loading.value = false;
   }
@@ -43,12 +43,12 @@ async function createItem() {
       description: newItemDescription.value.trim() || undefined,
     });
     items.value.push(newItem);
-    newItemName.value = '';
-    newItemDescription.value = '';
-    logger.info('Created item:', newItem.id);
+    newItemName.value = "";
+    newItemDescription.value = "";
+    logger.info("Created item:", newItem.id);
   } catch (err) {
-    error.value = 'Failed to create item';
-    logger.error('Failed to create item:', err);
+    error.value = "Failed to create item";
+    logger.error("Failed to create item:", err);
   } finally {
     creating.value = false;
   }
@@ -57,11 +57,11 @@ async function createItem() {
 async function deleteItem(itemId: string) {
   try {
     await apiClient.deleteItem(itemId);
-    items.value = items.value.filter(item => item.id !== itemId);
-    logger.info('Deleted item:', itemId);
+    items.value = items.value.filter((item) => item.id !== itemId);
+    logger.info("Deleted item:", itemId);
   } catch (err) {
-    error.value = 'Failed to delete item';
-    logger.error('Failed to delete item:', err);
+    error.value = "Failed to delete item";
+    logger.error("Failed to delete item:", err);
   }
 }
 
@@ -91,7 +91,7 @@ onMounted(() => {
         />
       </div>
       <button type="submit" :disabled="creating || !newItemName.trim()">
-        {{ creating ? 'Creating...' : 'Add Item' }}
+        {{ creating ? "Creating..." : "Add Item" }}
       </button>
     </form>
 
@@ -102,26 +102,26 @@ onMounted(() => {
     </div>
 
     <!-- Loading state -->
-    <div v-if="loading" class="loading">
-      Loading items...
-    </div>
+    <div v-if="loading" class="loading">Loading items...</div>
 
     <!-- Items list -->
     <ul v-else-if="items.length > 0" class="items">
       <li v-for="item in items" :key="item.id" class="item">
         <div class="item-info">
           <strong>{{ item.name }}</strong>
-          <span v-if="item.description" class="description">{{ item.description }}</span>
-          <span class="meta">Created {{ new Date(item.created_at).toLocaleDateString() }}</span>
+          <span v-if="item.description" class="description">{{
+            item.description
+          }}</span>
+          <span class="meta"
+            >Created {{ new Date(item.created_at).toLocaleDateString() }}</span
+          >
         </div>
         <button @click="deleteItem(item.id)" class="delete-btn">Delete</button>
       </li>
     </ul>
 
     <!-- Empty state -->
-    <div v-else class="empty">
-      No items yet. Create one above!
-    </div>
+    <div v-else class="empty">No items yet. Create one above!</div>
   </div>
 </template>
 
@@ -162,7 +162,8 @@ onMounted(() => {
   font-size: 0.75rem;
 }
 
-.loading, .empty {
+.loading,
+.empty {
   text-align: center;
   padding: 2rem;
   color: var(--color-text-muted);

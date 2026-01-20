@@ -27,7 +27,7 @@ format:
 
 # Setup
 install:
-	cd apps/api && uv sync
+	cd apps/api && uv sync --all-extras
 	cd apps/web && pnpm install
 
 # Clean
